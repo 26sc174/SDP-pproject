@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#061a43">
+<title>CyberSafe – Student Protection</title>
+<style>
+:root{--bg:#061a43;--panel:#103465;--blue:#35bfff;--text:#f4f8ff;--muted:#c5ddff;--green:#50d6a1}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#061a43,#092b61);font-family:Arial,sans-serif;color:var(--text);min-height:100vh}
+header{padding:18px 16px;display:flex;align-items:center;gap:12px;max-width:760px;margin:auto}
+.logo{width:46px;height:46px;border-radius:14px;background:#123b79;display:grid;place-items:center;font-size:26px}
+.brand{font-weight:800;font-size:21px}.sub{font-size:11px;color:#8bcfff;letter-spacing:1px;margin-top:3px}
+main{max-width:760px;margin:auto;padding:0 14px 30px}.hero{background:linear-gradient(120deg,#0c2d61,#14539a);padding:22px;border-radius:20px;margin:8px 0 16px;border:1px solid #2678bb}
+.eyebrow{color:#9ddcff;font-size:12px;font-weight:bold}.hero h1{font-size:30px;margin:9px 0}.hero p{color:#d5e8ff;line-height:1.5;margin:0}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:14px 0 20px}
+nav button{background:#102951;color:white;border:0;border-radius:12px;padding:12px 4px;font-size:12px;font-weight:bold}
+nav button.active{background:#1675cf}
+h2{font-size:19px;margin:18px 0 12px}.card{background:var(--panel);padding:16px;border-radius:16px;margin:10px 0;border:1px solid #24528a}
+.topic{display:flex;align-items:center;gap:12px;text-align:left;width:100%;color:white;background:#103465;border:1px solid #24528a;border-radius:14px;padding:14px;margin:9px 0}
+.topic .ico{font-size:26px}.topic strong{display:block}.topic small{color:var(--muted);display:block;margin-top:5px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#103465;border-radius:14px;padding:15px}.stat b{display:block;font-size:27px;color:#fff;margin:5px 0}.stat span{font-size:12px;color:var(--muted)}
+button{cursor:pointer}.primary{background:#1685df;color:white;border:0;padding:13px 16px;border-radius:12px;font-weight:bold;width:100%;margin-top:12px}
+.secondary{background:#102951;color:white;border:1px solid #3876b4;padding:10px 14px;border-radius:10px}
+.pills{display:flex;gap:7px;margin:12px 0}.pills button{flex:1}
+li{margin:10px 0;line-height:1.4;color:#e4efff}.muted{color:var(--muted);line-height:1.5}
+.option{display:block;background:#0b2852;border:1px solid #3971a9;padding:13px;border-radius:11px;margin:9px 0}
+.option input{margin-right:9px;accent-color:#35bfff}
+.result{padding:12px;background:#0b254a;border-radius:12px;margin-top:12px;line-height:1.45}
+footer{text-align:center;color:#9bbde4;font-size:11px;padding:22px 0 4px;letter-spacing:1px}
+.hidden{display:none!important}
+@media(min-width:600px){.hero h1{font-size:36px}}
+</style>
+</head>
+<body>
+<header><div class="logo">🛡️</div><div><div class="brand">CyberSafe</div><div class="sub">STUDENT CYBERSECURITY AWARENESS</div></div></header>
+<main>
+<section class="hero"><div class="eyebrow">WELCOME TO CYBERSAFE</div><h1>Stay Smart. Stay Safe.</h1><p>Learn how to identify online threats and protect your personal information.</p></section>
+<nav>
+<button class="active" data-tab="home">⌂ Home</button><button data-tab="learn">▤ Learn</button><button data-tab="quiz">✓ Quiz</button><button data-tab="safety">♢ Safety</button>
+</nav>
+<section id="home">
+<h2>Your learning dashboard</h2><div class="stats"><div class="stat">📚<b>03</b><span>Learning topics</span></div><div class="stat">🧠<b>03</b><span>Quiz questions</span></div></div>
+<h2>Explore cybersecurity</h2>
+<button class="topic" data-topic="0"><span class="ico">🌐</span><span><strong>1. Fake Websites</strong><small>Identify suspicious websites</small></span></button>
+<button class="topic" data-topic="1"><span class="ico">✉️</span><span><strong>2. Phishing Links & Scam Messages</strong><small>Recognize online scams</small></span></button>
+<button class="topic" data-topic="2"><span class="ico">⬇️</span><span><strong>3. Unsafe Downloads</strong><small>Avoid harmful files and apps</small></span></button>
+<button class="primary" data-goto="quiz">Start Cyber Safety Quiz →</button>
+</section>
+<section id="learn" class="hidden">
+<h2>Learn about online threats</h2><div class="pills"><button class="secondary" data-topic="0">1</button><button class="secondary" data-topic="1">2</button><button class="secondary" data-topic="2">3</button></div>
+<div class="card"><div id="learnIcon" style="font-size:34px">🌐</div><h2 id="learnTitle">Fake Websites</h2><p class="muted" id="learnDesc"></p><h3>How to stay safe</h3><ul id="learnTips"></ul></div>
+<div style="display:flex;gap:9px"><button class="secondary" id="prev">Previous</button><button class="primary" id="next" style="margin:0">Next topic →</button></div>
+</section>
+<section id="quiz" class="hidden">
+<h2>Test your cybersecurity knowledge</h2><div class="card"><div class="eyebrow" id="qCount">QUESTION 1 OF 3</div><h3 id="question"></h3><div id="options"></div><div id="feedback" class="result hidden"></div><button class="primary" id="check">Check answer</button><button class="primary hidden" id="nextQ">Next question →</button></div><div id="final" class="card hidden"></div>
+</section>
+<section id="safety" class="hidden">
+<h2>Cyber safety checklist</h2><p class="muted">Tick each practice as you follow it.</p><div class="card" id="checklist"></div><div class="card"><h2>Think Before You Click!</h2><p class="muted">Your online safety is in your hands. Stay alert and stay protected.</p></div>
+</section>
+<footer>CYBERSAFE • STUDENT AWARENESS PROJECT</footer>
+</main>
+<script>
+const topics=[
+{title:"Fake Websites",icon:"🌐",desc:"Students use the internet for education, games and social media. Fake websites can put personal information at risk and may steal passwords and personal data.",tips:["Check the website address carefully.","Avoid suspicious free-gift offers.","Never enter personal details on unknown websites."]},
+{title:"Phishing Links & Scam Messages",icon:"✉️",desc:"Scam messages and phishing links trick people into sharing passwords, OTPs and personal information.",tips:["Do not click suspicious links.","Never share your OTP or password.","Verify urgent messages through official channels."]},
+{title:"Unsafe Downloads",icon:"⬇️",desc:"Unsafe downloads may contain harmful software that can affect your device or expose personal data.",tips:["Download only from trusted sources.","Avoid cracked applications and unknown files.","Check the app or file before installing it."]}
+];
+let currentTopic=0;
+function showTab(tab){document.querySelectorAll("main>section").forEach(s=>{if(["home","learn","quiz","safety"].includes(s.id))s.classList.toggle("hidden",s.id!==tab)});document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab))}
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+document.querySelectorAll("[data-goto]").forEach(b=>b.onclick=()=>showTab(b.dataset.goto));
+function renderTopic(){let t=topics[currentTopic];learnIcon.textContent=t.icon;learnTitle.textContent=t.title;learnDesc.textContent=t.desc;learnTips.innerHTML=t.tips.map(x=>"<li>✓ "+x+"</li>").join("")}
+function openTopic(i){currentTopic=i;renderTopic();showTab("learn")}
+document.querySelectorAll("[data-topic]").forEach(b=>b.onclick=()=>openTopic(+b.dataset.topic));
+prev.onclick=()=>{currentTopic=(currentTopic+2)%3;renderTopic()};next.onclick=()=>{currentTopic=(currentTopic+1)%3;renderTopic()};
+renderTopic();
+const qs=[
+{q:"A website promises a free gift and asks for your bank details. What should you do?",a:["Enter the details","Avoid the website","Share it with friends"],c:1,why:"Fake websites can steal personal and payment information."},
+{q:"You receive a message saying your account will be closed. What should you do?",a:["Click the link immediately","Share your OTP","Verify through the official website"],c:2,why:"Scam messages create urgency to steal passwords and OTPs."},
+{q:"Where should you download software?",a:["Unknown websites","Official and trusted sources","Random links"],c:1,why:"Unknown files may contain harmful software."}
+];let qi=0,selected=-1,score=0;
+function renderQ(){let q=qs[qi];qCount.textContent=`QUESTION ${qi+1} OF 3`;question.textContent=q.q;options.innerHTML=q.a.map((a,i)=>`<label class="option"><input type="radio" name="answer" value="${i}">${a}</label>`).join("");feedback.classList.add("hidden");check.classList.remove("hidden");nextQ.classList.add("hidden");selected=-1}
+check.onclick=()=>{let v=document.querySelector('input[name="answer"]:checked');if(!v){feedback.textContent="Please select an answer.";feedback.classList.remove("hidden");return}selected=+v.value;let good=selected===qs[qi].c;if(good)score++;feedback.textContent=(good?"Correct! ":"Not quite. ")+qs[qi].why;feedback.classList.remove("hidden");check.classList.add("hidden");nextQ.classList.remove("hidden")};
+nextQ.onclick=()=>{qi++;if(qi<3)renderQ();else{document.querySelector("#quiz .card").classList.add("hidden");final.classList.remove("hidden");final.innerHTML=`<h2>Quiz completed!</h2><div style="font-size:34px;color:#55caff;font-weight:bold">${score}/3</div><p class="muted">You answered ${score} out of 3 questions correctly.</p><button class="primary" onclick="restartQuiz()">Try again</button>`}};
+function restartQuiz(){qi=0;score=0;final.classList.add("hidden");document.querySelector("#quiz .card").classList.remove("hidden");renderQ()}
+renderQ();
+const items=["Check website addresses before entering details","Avoid suspicious emails and messages","Never share passwords or OTPs","Download software from trusted sources only","Protect personal and financial information"];
+checklist.innerHTML=items.map((x,i)=>`<label class="option"><input type="checkbox"> ${x}</label>`).join("");
+</script>
+</body></html>
